@@ -1,0 +1,149 @@
+{
+  "color": {
+
+    "primitives": {
+      "_instructions": "Define your raw palette here. These are never used directly in components. Use HSL",
+
+      "brand": {
+        "100": "{{COLOR_BRAND_100}}",
+        "200": "{{COLOR_BRAND_200}}",
+        "300": "{{COLOR_BRAND_300}}",
+        "400": "{{COLOR_BRAND_400}}",
+        "500": "{{COLOR_BRAND_500}}",
+        "600": "{{COLOR_BRAND_600}}",
+        "700": "{{COLOR_BRAND_700}}"
+      },
+
+      "neutral": {
+        "0":   "{{COLOR_NEUTRAL_0}}",
+        "50":  "{{COLOR_NEUTRAL_50}}",
+        "100": "{{COLOR_NEUTRAL_100}}",
+        "200": "{{COLOR_NEUTRAL_200}}",
+        "300": "{{COLOR_NEUTRAL_300}}",
+        "400": "{{COLOR_NEUTRAL_400}}",
+        "500": "{{COLOR_NEUTRAL_500}}",
+        "600": "{{COLOR_NEUTRAL_600}}",
+        "700": "{{COLOR_NEUTRAL_700}}",
+        "800": "{{COLOR_NEUTRAL_800}}",
+        "900": "{{COLOR_NEUTRAL_900}}",
+        "950": "{{COLOR_NEUTRAL_950}}"
+      },
+
+      "success": {
+        "light": "{{COLOR_SUCCESS_LIGHT}}",
+        "base":  "{{COLOR_SUCCESS_BASE}}",
+        "dark":  "{{COLOR_SUCCESS_DARK}}"
+      },
+      "warning": {
+        "light": "{{COLOR_WARNING_LIGHT}}",
+        "base":  "{{COLOR_WARNING_BASE}}",
+        "dark":  "{{COLOR_WARNING_DARK}}"
+      },
+      "error": {
+        "light": "{{COLOR_ERROR_LIGHT}}",
+        "base":  "{{COLOR_ERROR_BASE}}",
+        "dark":  "{{COLOR_ERROR_DARK}}"
+      },
+      "info": {
+        "light": "{{COLOR_INFO_LIGHT}}",
+        "base":  "{{COLOR_INFO_BASE}}",
+        "dark":  "{{COLOR_INFO_DARK}}"
+      }
+    },
+
+    "themes": {
+
+      "light": {
+        "_instructions": "Reference primitives above using $-notation. E.g. $neutral.0",
+
+        "primary":       "$brand.500",
+        "primaryHover":  "$brand.600",
+        "primarySubtle": "$brand.100",
+
+        "background": {
+          "default":     "$neutral.0",
+          "subtle":      "$neutral.50",
+          "muted":       "$neutral.100",
+          "inverse":     "$neutral.900"
+        },
+
+        "surface": {
+          "default":     "$neutral.0",
+          "raised":      "$neutral.50",
+          "overlay":     "$neutral.100"
+        },
+
+        "text": {
+          "primary":     "$neutral.900",
+          "secondary":   "$neutral.500",
+          "disabled":    "$neutral.300",
+          "inverted":    "$neutral.0",
+          "brand":       "$brand.600"
+        },
+
+        "border": {
+          "default":     "$neutral.200",
+          "strong":      "$neutral.300",
+          "focus":       "$brand.500"
+        },
+
+        "status": {
+          "success":     "$success.base",
+          "successBg":   "$success.light",
+          "warning":     "$warning.base",
+          "warningBg":   "$warning.light",
+          "error":       "$error.base",
+          "errorBg":     "$error.light",
+          "info":        "$info.base",
+          "infoBg":      "$info.light"
+        }
+      },
+
+      "dark": {
+        "_instructions": "Mirror every key from light. Swap light neutrals for dark ones.",
+
+        "primary":       "$brand.400",
+        "primaryHover":  "$brand.300",
+        "primarySubtle": "$brand.700",
+
+        "background": {
+          "default":     "$neutral.950",
+          "subtle":      "$neutral.900",
+          "muted":       "$neutral.800",
+          "inverse":     "$neutral.50"
+        },
+
+        "surface": {
+          "default":     "$neutral.900",
+          "raised":      "$neutral.800",
+          "overlay":     "$neutral.700"
+        },
+
+        "text": {
+          "primary":     "$neutral.50",
+          "secondary":   "$neutral.400",
+          "disabled":    "$neutral.600",
+          "inverted":    "$neutral.900",
+          "brand":       "$brand.400"
+        },
+
+        "border": {
+          "default":     "$neutral.700",
+          "strong":      "$neutral.600",
+          "focus":       "$brand.400"
+        },
+
+        "status": {
+          "success":     "$success.light",
+          "successBg":   "$success.dark",
+          "warning":     "$warning.light",
+          "warningBg":   "$warning.dark",
+          "error":       "$error.light",
+          "errorBg":     "$error.dark",
+          "info":        "$info.light",
+          "infoBg":      "$info.dark"
+        }
+      }
+    }
+  }
+}

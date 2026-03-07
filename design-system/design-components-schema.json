@@ -1,0 +1,44 @@
+{
+  "Button": {
+    "variants": ["primary", "secondary", "ghost", "destructive"],
+    "sizes": ["sm", "md", "lg"],
+
+    "states": [
+      "default",
+      "hover",
+      "focus",
+      "disabled",
+      "loading"
+    ],
+
+    "rules": [
+      "Primary button represents main action",
+      "Only one primary button per section",
+      "Destructive variant uses danger color token"
+    ]
+  },
+
+  "Input": {
+    "variants": ["default", "error", "success"],
+
+    "structure": [
+      "label",
+      "input",
+      "helperText",
+      "errorMessage"
+    ],
+
+    "rules": [
+      "Inputs should not include a label or placeholder unless explicitly requested",
+      "Error messages appear on top of the field"
+    ]
+  },
+
+  "Card": {
+    "structure": [
+      "header",
+      "body",
+      "footer"
+    ],
+  }
+}
