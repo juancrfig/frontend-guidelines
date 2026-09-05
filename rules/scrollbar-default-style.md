@@ -46,3 +46,35 @@ nothing extra needs to be suppressed, and nothing needs a vendor prefix.
   display: none;
 }
 ```
+
+## Exception: arrow buttons
+
+`scrollbar-color`/`scrollbar-width` do not reliably suppress the classic up/down
+arrow buttons on every engine — Chromium still paints them. Worse, `::-webkit-scrollbar-*`
+cannot simply be added *alongside* the standard properties on the same element:
+Chromium treats the two as mutually exclusive scrollbar-styling systems, so once
+`scrollbar-color` is set, it ignores every `::-webkit-scrollbar-*` rule on that
+element outright — including a bare `::-webkit-scrollbar-button{display:none}`.
+
+There is no standard property to kill the buttons, so the exception has to
+feature-gate the two systems apart with `@supports selector(...)`, never letting
+both apply to the same element at once:
+
+```css
+@supports not selector(::-webkit-scrollbar) {
+  :root { scrollbar-width: thin; scrollbar-color: var(--accent-color) transparent; }
+}
+@supports selector(::-webkit-scrollbar) {
+  ::-webkit-scrollbar { width: 10px; background: transparent; }
+  ::-webkit-scrollbar-thumb { background: var(--accent-color); border-radius: 8px; }
+  ::-webkit-scrollbar-button { display: none; }
+}
+```
+
+Accepted tradeoff (2026-09-05, confirmed on Chrome): this switches that scrollbar
+off Chromium's GPU-composited overlay layer onto the legacy classic-scrollbar
+paint path, which can knock scrolling off the compositor thread and make it feel
+heavier alongside other animation on the page. No-arrows was chosen over
+maximally smooth scrolling — revisit if that tradeoff stops being worth it.
+Comment it in place as a deliberate exception so it doesn't get "corrected" back
+to the partial, non-functional version.
