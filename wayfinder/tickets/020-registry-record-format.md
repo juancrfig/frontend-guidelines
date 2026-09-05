@@ -9,11 +9,26 @@ blocked_by: []
 
 ## Direction settled
 
-Take the middle path from ticket 016: keep the copy-in model, stay close to
-`registry-item.json`'s shape so the record stays subset-compatible and legible to agents that
-already know the format, but **do not** adopt the shadcn CLI or registry protocol — that is
-infrastructure to run for a benefit the Blueprint may not need. Extend the record with the
-fields the schema cannot hold: rationale, what job it was chosen for, styling decisions.
+Keep the copy-in model. Beyond that, deliberately smaller than the shadcn-shaped proposal
+in ticket 016:
+
+- **Registry Entries are markdown with frontmatter**, the same shape as Rule files, so the
+  whole Blueprint reads one way. JSON exists in shadcn's format because a CLI parses it; we
+  are not building that CLI, and the highest-value field — rationale — is prose, which JSON
+  holds badly.
+- **Borrow shadcn field names where they fit** (`files`, `dependencies`), for one reason only:
+  agents already recognise them and guess right more often. Recognition, not interop.
+- **Drop subset-compatibility with `registry-item.json`.** "Stay compatible so we could publish
+  later" is speculative generality — a constraint paid today for a future not yet wanted.
+  Converting later is a mechanical transform.
+- **No resolver or copier script** until copying by hand actually hurts. The Registry is empty
+  for months under the two-use rule, and building tooling for zero entries is exactly the
+  failure that killed the previous `design-system/` folder.
+- **Entries reference Rules; they never restate them.** An Entry records *which* component and
+  its code. A Rule records *how anything* should look or behave. Both encode taste, so without
+  this line they drift and age at different rates. The only styling belonging in an Entry is
+  what is specific to that component and genuinely inexpressible as a general Rule — and a
+  build-up of such styling is a signal that a Rule is waiting to be written.
 
 ## Question
 
