@@ -1,5 +1,5 @@
 ---
-statement:
+statement: <one sentence, imperative, standalone — judgeable without opening this file>
 scope: [always]
 ---
 

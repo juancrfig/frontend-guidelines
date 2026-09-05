@@ -35,8 +35,28 @@ scope: [always]
 
 ### `statement`
 
-One line, imperative, the whole rule. This is what appears in `INDEX.md`, so it must be
-comprehensible without opening the file.
+One sentence, imperative, standalone. This is what appears in `INDEX.md`, so it is the only
+thing an agent reads before deciding whether the rule applies — it must be judgeable on its
+own, with no pronoun or "this" that resolves only inside the file, and no reference to the
+filename or scope to complete its meaning.
+
+Short by discipline, not by accident: if the constraint needs a clause of justification to
+make sense, the justification belongs in `## Why`, not folded into the sentence. A statement
+that needs its own rationale to parse is a sign the rule is really two rules, or that the
+statement is doing the `Why` section's job. Aim for one clause; a second is a smell, not a
+ceiling.
+
+**Don't leave "always vs. conditional" to be inferred.** A statement reads as unconditional
+by default — "style scrollbars with X, never Y" is a mandate to always style them, not a
+guardrail that only applies once someone else decides to. If the rule is actually
+conditional (it only bites once some other choice has already been made), the trigger has to
+be in the sentence itself, or an agent will guess wrong in whichever direction it defaults to.
+Write the statement to match which one the rule actually is — don't assume the reader will
+supply the missing qualifier from the `Why`.
+
+The statement is what the agent checks against; opening the full file is only for the
+rule that actually fails — the rationale and examples exist to resolve edge cases at that
+point, not to be read up front.
 
 ### `scope`
 

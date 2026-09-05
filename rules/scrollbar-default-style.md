@@ -1,12 +1,17 @@
 ---
-statement: Style scrollbars with the standard scrollbar-color/scrollbar-width properties, never the ::-webkit-scrollbar pseudo-elements.
+statement: Always style scrollbars to the site's palette, with scrollbar-color/scrollbar-width, never ::-webkit-scrollbar.
 scope: [always]
 ---
 
 ## Why
 
-A scrollbar is chrome, not content: it should read as a thin trace of the accent colour
-floating over the page, not a boxed widget with its own background and arrow buttons.
+The browser default scrollbar is a chrome-grey system widget — it belongs to the OS theme,
+not to the site. Left unstyled, it is the one element on the page that never picked up the
+palette, and it reads as a seam where the design stops. Every page gets its scrollbar
+recoloured to the site's own accent; there is no "leave it default" option.
+
+A scrollbar is chrome, not content, though: it should read as a thin trace of the accent
+colour floating over the page, not a boxed widget with its own background and arrow buttons.
 
 `::-webkit-scrollbar` and its siblings (`-thumb`, `-track`, `-button`) are not part of any
 standard — they are a WebKit-only pseudo-element tree, unsupported in Firefox, and their
