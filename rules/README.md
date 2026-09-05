@@ -12,7 +12,7 @@ Filename is the identity: `kebab-case-slug.md`. No numeric prefix — numbers ca
 collide when two sessions add rules at once, and create a second identity that can drift from
 the filename. There is no `id` field for the same reason.
 
-```markdown
+````markdown
 ---
 statement: <one line, the rule itself, imperative>
 scope: [always]
@@ -23,15 +23,15 @@ scope: [always]
 <the rationale — why this is right, not merely what to do>
 
 ## Good
-​```tsx
+```tsx
 <the smallest snippet that shows compliance>
-​```
+```
 
 ## Bad
-​```tsx
+```tsx
 <the smallest snippet that shows the violation>
-​```
 ```
+````
 
 ### `statement`
 
