@@ -2,7 +2,7 @@
 id: 017
 title: Filter spec - visual regression
 labels: [wayfinder:grilling]
-status: open
+status: deferred
 assignee:
 blocked_by: [009, 016]
 ---
