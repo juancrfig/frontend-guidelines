@@ -1,0 +1,34 @@
+{
+  "name": "workbench",
+  "private": true,
+  "type": "module",
+  "description": "Frontend taste blueprint. Dependencies here are the Registry's runtime dependencies; catalog/ is one consumer of them.",
+  "scripts": {
+    "dev": "vite --config catalog/vite.config.ts",
+    "build": "tsc --noEmit -p catalog/tsconfig.json && vite build --config catalog/vite.config.ts",
+    "preview": "vite preview --config catalog/vite.config.ts",
+    "typecheck": "tsc --noEmit -p catalog/tsconfig.json"
+  },
+  "dependencies": {
+    "clsx": "^2.1.1",
+    "lucide-react": "^1.41.0",
+    "motion": "^12.43.0",
+    "next-themes": "^0.4.6",
+    "react": "^19.2.8",
+    "react-dom": "^19.2.8",
+    "tailwind-merge": "^3.6.0"
+  },
+  "devDependencies": {
+    "@tailwindcss/vite": "^4.3.3",
+    "@types/js-yaml": "^4.0.9",
+    "@types/node": "^22.13.0",
+    "@types/react": "^19.2.18",
+    "@types/react-dom": "^19.2.7",
+    "@vitejs/plugin-react": "^4.7.0",
+    "js-yaml": "^4.3.2",
+    "marked": "^15.0.12",
+    "tailwindcss": "^4.3.3",
+    "typescript": "^5.9.3",
+    "vite": "^6.4.3"
+  }
+}

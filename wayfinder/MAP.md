@@ -44,13 +44,15 @@ Planning effort. Producing actual project code is handoff, not part of this map.
 - [Rule anatomy](tickets/003-rule-anatomy.md): Frontmatter `id`/`scope`/`enforcement`/`statement`; body carries rationale and a mandatory good/bad example pair.
 - [Rule birth and the human gate](tickets/004-rule-birth.md): Agents draft into `rules/proposed/` in the moment; `git mv` is the approval gesture.
 - [Rule selection: a generated index](tickets/005-rule-selection.md): One generated `rules/INDEX.md` read per task; agent opens only the few full files it needs.
-- [Registry model: copy-in, earned by recurrence](tickets/006-registry-model.md): A component becomes a Registry Entry only after its second real use.
+- [Registry model: copy-in](tickets/006-registry-model.md): Upstream source is vendored into the consuming project and owned locally. *Amended 2026-09-05 — the two-use rule is retired; admission is by curation.*
 - [First three Filters](tickets/007-first-filters.md): Token allowlist, a11y assertions, forbidden patterns. Registry-first and visual regression deferred.
 - [Default stack and its escalation rule](tickets/008-default-stack.md): Vite + React + TS + Tailwind 4 + Base UI; escalate to Next.js on public indexing or server-side secrets.
 - [Does shadcn's registry format fit our Registry?](tickets/016-registry-entry-format.md): Base UI is officially supported and private multi-source registries work; the schema has no room for rationale, which is the part that matters to us.
 - [Package manager and toolchain default](tickets/018-package-manager.md): pnpm, because its strict `node_modules` is a free deterministic filter at install time.
 - [Latest-stable version policy](tickets/019-version-policy.md): pinned set in the Blueprint applied at project creation, plus vendored version-specific docs, because the real enemy is stale training data rather than drift.
 - [Rule file format spec and template](tickets/009-rule-file-format.md): `rules/README.md`; filename is the identity, frontmatter is `statement` + `scope`, `## Why` is mandatory, and `scope` names the situation the agent is in rather than the rule's topic.
+- [Registry Entry record format](tickets/020-registry-record-format.md): `registry/README.md`; directory is the identity, `job` is the index key, `license` must be verified from upstream source, and Entries reference Rules rather than restating them.
+- [A browsable catalog for the Registry](tickets/021-catalog-viewer.md): a local Vite app at `catalog/`, in this repo so the thing you browse cannot drift from the thing you copy. Registration is a glob, not a list.
 
 ## Not yet specified
 
@@ -63,11 +65,17 @@ Planning effort. Producing actual project code is handoff, not part of this map.
   or prose instructions. Depends on how Registry Entries turn out to be consumed.
 - **Per-genre Rule scoping.** Only becomes real when a second genre (content/marketing)
   appears. Today everything is "web app".
-- **Registry population.** Which components recur is unknowable until the two-use rule
-  has fired a few times.
-- **Upstream vetting.** How a new upstream source (shadcn, vgpu.sh, others) is judged
-  before its components are allowed into the Registry — licence, quality, maintenance,
-  and whether its taste is close enough to ours to be worth vendoring.
+- **Registry population.** One Entry exists (`loader`, from beUI). Which components are worth
+  curating next is a matter of what Juanes reaches for; there is no longer a mechanical gate
+  deciding it.
+- **Upstream vetting.** Partially settled: **licence is now mandatory and must be verified from
+  upstream source**, with the notice retained in the Entry (ticket 020). Still unspecified is
+  the judgement half — quality, maintenance, and whether an upstream's taste is close enough to
+  ours to be worth vendoring. Sharpens when a second upstream appears; today everything comes
+  from beUI.
+- **When two Entries compete for one `job`.** The format allows it and the catalog groups by it,
+  but nothing yet says how the choice is recorded or whether one is the default. Deliberately
+  unanswered until it happens — see ticket 021 on the rejected `candidate`/`adopted` vocabulary.
 
 ## Out of scope
 

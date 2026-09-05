@@ -1,0 +1,3 @@
+# Vite needs esbuild's platform binary, which pnpm blocks from building by default.
+allowBuilds:
+  esbuild: true

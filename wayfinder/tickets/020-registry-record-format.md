@@ -2,8 +2,8 @@
 id: 020
 title: Registry Entry record format
 labels: [wayfinder:prototype]
-status: open
-assignee:
+status: closed
+assignee: juanes
 blocked_by: []
 ---
 
@@ -44,3 +44,38 @@ Registry Entry relates to the Rules that govern it, since both encode taste and 
 between them would rot.
 
 Sized to be judged against two or three invented Entries rather than in the abstract.
+
+## Resolution
+
+Settled against a real Entry (`registry/loader/`) rather than invented ones, as this ticket
+asked. Spec: [registry/README.md](../../registry/README.md). Template:
+[registry/TEMPLATE.md](../../registry/TEMPLATE.md).
+
+**Shape.** Markdown with frontmatter, one directory per Entry, directory name is the identity.
+Frontmatter is `job`, `tags`, `upstream`, `upstream_url`, `upstream_ref`, `license`,
+`dependencies`, `files`, `variants`. Prose sections are `## Why this one` (mandatory),
+`## Variants`, `## Styling notes`, `## Rules it follows`.
+
+**`job` is the index key** — the phrase completing "I need a ___". It names the problem, never
+the implementation, and two Entries may share one. That is the point: choosing between them is
+the decision the Registry exists to support. This field is what makes the Registry navigable at
+design time, and it was not anticipated by this ticket's direction.
+
+**Answers to the open sub-questions:**
+
+- *Resolver or copier script?* Not needed, as suspected. The `files` field is an explicit
+  copy-in manifest and the catalog offers copy-to-clipboard per file. Copying by hand has not
+  hurt yet; revisit when it does.
+- *Subset-compatibility with `registry-item.json`?* Dropped, as directed. Confirmed cheap to
+  reverse — `entry.md` frontmatter is a mechanical transform away from a registry item, and
+  ingesting *from* a shadcn registry turned out to need nothing but `curl`.
+- *Relationship to Rules?* Entries reference, never restate. Written into the spec.
+
+**Additions the direction did not anticipate:**
+
+- **`license` is mandatory and must be verified from upstream source, not a marketing page.**
+  beUI's own site does not state a licence on the component page; MIT was confirmed only from
+  `LICENSE` in the source repo. Vendoring copies someone's work into this repo, so `NOTICE.md`
+  carries the attribution and travels with the code.
+- **`upstream_ref` records the exact artefact and date fetched**, so a re-vendor can be diffed
+  against what was actually taken rather than against whatever upstream looks like now.

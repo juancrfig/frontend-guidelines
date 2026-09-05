@@ -13,7 +13,10 @@ checks that catch when output misses it.
 2. **[rules/INDEX.md](rules/)** — every Rule at one line each. Read this, then open only the
    Rules whose `scope` matches the situation you are in. *(Not yet generated — see wayfinder
    ticket 010.)*
-3. **[docs/adr/](docs/adr/)** — decisions that would otherwise look like mistakes.
+3. **[registry/](registry/)** — the curated components. Check here *before* building a
+   component from scratch; if an Entry exists for the job, use it. Format in
+   [registry/README.md](registry/README.md).
+4. **[docs/adr/](docs/adr/)** — decisions that would otherwise look like mistakes.
 
 ## The stack
 
@@ -36,8 +39,21 @@ more obvious Next.
 |---|---|
 | `rules/` | Rules — atomic taste constraints. Format in [rules/README.md](rules/README.md). |
 | `rules/proposed/` | Agent-drafted Rules awaiting human approval. Promoted by `git mv`. |
+| `registry/` | Registry Entries — curated components, vendored verbatim, one directory each. |
 | `docs/adr/` | Architecture decision records. |
+| `catalog/` | Local viewer for the Registry. Tooling. Not read when building interfaces. |
 | `wayfinder/` | The planning map for building this repo. Not read when building interfaces. |
+
+## Browsing the Registry
+
+```sh
+pnpm install
+pnpm dev      # http://localhost:5173
+```
+
+Components are judged by looking at them, not by reading about them. See
+[catalog/README.md](catalog/README.md), and [ADR 0002](docs/adr/0002-blueprint-repo-hosts-a-running-app.md)
+for why a markdown blueprint carries a running app.
 
 ## Rules for agents working here
 
@@ -46,9 +62,15 @@ more obvious Next.
 - **Never invent a `scope` value.** Reuse an existing one or propose a new one for approval.
 - **Rules are framework-agnostic.** Anything naming a library belongs in a Registry Entry.
 - **Write the Rule before applying the fix**, so it captures the objection rather than the patch.
+- **Never author a Registry component.** Entries are vendored from an Upstream, verbatim. An
+  Entry that cannot name an Upstream is a component this repo has taken ownership of — refuse it.
+- **Never edit vendored source.** If it needs changing, that is a Rule or a different Upstream.
 
 ## Status
 
 Early. The Rule format is settled and the Rule set is empty — deliberately. Taste here accretes
 from real builds; a rule set that existed before any interface was built would be aspiration
-rather than taste. See [wayfinder/MAP.md](wayfinder/MAP.md) for what is decided and what is not.
+rather than taste.
+
+The Registry format is settled and has its first Entry (`registry/loader/`), browsable in the
+catalog. See [wayfinder/MAP.md](wayfinder/MAP.md) for what is decided and what is not.

@@ -29,11 +29,24 @@ _Avoid_: runner, CI, pipeline
 
 **Registry**:
 The curated set of components Juanes has chosen, one Registry Entry per component.
+Admission is by curation alone — chosen, not earned by recurrence.
 _Avoid_: library, component library, design system
 
 **Registry Entry**:
-A record of which Upstream component was chosen for a given job, and how it is styled.
+A record of which Upstream component was chosen for a given Job, and how it is styled,
+alongside that component's source vendored verbatim.
 _Avoid_: component, module
+
+**Job**:
+The phrase that completes "I need a ___" — `loading indicator`, not `animated SVG spinner`.
+Names the problem, never the implementation. The key an Entry is found by; two Entries may
+share one, and choosing between them is the decision the Registry exists to support.
+_Avoid_: category, use case, slot
+
+**Catalog**:
+The local app that renders the Registry so components can be judged by looking at them.
+Tooling — not read when building interfaces.
+_Avoid_: docs, storybook, showcase
 
 **Upstream**:
 A third-party package a Registry Entry draws from, e.g. Base UI.

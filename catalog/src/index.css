@@ -1,0 +1,89 @@
+@import "tailwindcss";
+
+/*
+ * Tailwind 4 auto-detects content from the Vite root (catalog/), which does not
+ * cover registry/. Without this, no class used by a vendored component or its
+ * demo is generated — including `sr-only`, which leaves every loader's
+ * screen-reader label rendered visibly on the page.
+ */
+@source "../../registry";
+
+@custom-variant dark (&:where(.dark, .dark *));
+
+html {
+  color-scheme: light;
+}
+html.dark {
+  color-scheme: dark;
+}
+
+/* Entry prose. Hand-rolled rather than pulling @tailwindcss/typography for one article. */
+.prose-workbench {
+  font-size: 0.875rem;
+  line-height: 1.7;
+  color: var(--color-neutral-700);
+}
+.dark .prose-workbench {
+  color: var(--color-neutral-300);
+}
+
+.prose-workbench h2 {
+  margin-top: 2rem;
+  margin-bottom: 0.5rem;
+  font-size: 0.75rem;
+  font-weight: 600;
+  text-transform: uppercase;
+  letter-spacing: 0.05em;
+  color: var(--color-neutral-400);
+}
+.dark .prose-workbench h2 {
+  color: var(--color-neutral-500);
+}
+.prose-workbench h2:first-child {
+  margin-top: 0;
+}
+
+.prose-workbench h3 {
+  margin-top: 1.25rem;
+  font-weight: 600;
+  color: var(--color-neutral-900);
+}
+.dark .prose-workbench h3 {
+  color: var(--color-neutral-100);
+}
+
+.prose-workbench p {
+  margin-bottom: 0.875rem;
+}
+
+.prose-workbench strong {
+  font-weight: 600;
+  color: var(--color-neutral-900);
+}
+.dark .prose-workbench strong {
+  color: var(--color-neutral-100);
+}
+
+.prose-workbench code {
+  border-radius: 0.25rem;
+  background: var(--color-neutral-100);
+  padding: 0.1rem 0.3rem;
+  font-size: 0.8125rem;
+}
+.dark .prose-workbench code {
+  background: var(--color-neutral-900);
+}
+
+.prose-workbench ul {
+  margin-bottom: 0.875rem;
+  padding-left: 1.25rem;
+  list-style: disc;
+}
+.prose-workbench li {
+  margin-bottom: 0.25rem;
+}
+
+.prose-workbench a {
+  text-decoration: underline;
+  text-underline-offset: 2px;
+}
