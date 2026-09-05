@@ -1,25 +1,16 @@
 import { marked } from "marked";
+import { useTheme } from "next-themes";
 import { useMemo, useState } from "react";
 import { byJob, entries, search, type Entry } from "./entries";
 
 export default function App() {
   const [query, setQuery] = useState("");
   const [selected, setSelected] = useState<string | null>(entries[0]?.slug ?? null);
-  const [dark, setDark] = useState(() =>
-    document.documentElement.classList.contains("dark"),
-  );
+  const { resolvedTheme, setTheme } = useTheme();
+  const dark = resolvedTheme === "dark";
 
   const matches = useMemo(() => new Set(search(query).map((e) => e.slug)), [query]);
   const entry = entries.find((e) => e.slug === selected) ?? null;
-
-  function toggleTheme() {
-    const next = !dark;
-    setDark(next);
-    document.documentElement.classList.toggle("dark", next);
-    try {
-      localStorage.setItem("workbench-theme", next ? "dark" : "light");
-    } catch {}
-  }
 
   return (
     <div className="flex min-h-screen bg-white text-neutral-900 dark:bg-neutral-950 dark:text-neutral-100">
@@ -28,7 +19,7 @@ export default function App() {
           <div className="flex items-baseline justify-between">
             <h1 className="text-sm font-semibold tracking-tight">Workbench Catalog</h1>
             <button
-              onClick={toggleTheme}
+              onClick={() => setTheme(dark ? "light" : "dark")}
               className="rounded px-1.5 py-0.5 text-xs text-neutral-500 hover:bg-neutral-100 dark:text-neutral-400 dark:hover:bg-neutral-800"
               title="Loaders inherit currentColor — check both themes"
             >

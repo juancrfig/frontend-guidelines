@@ -19,6 +19,7 @@
 
     "baseUrl": ".",
     "paths": {
+      "@/components/motion/action-swap": ["../registry/theme-toggle/action-swap.tsx"],
       "@/*": ["../registry/*"]
     }
   },

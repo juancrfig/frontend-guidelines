@@ -14,6 +14,15 @@ export default defineConfig({
   plugins: [react(), tailwindcss()],
   resolve: {
     alias: {
+      // Upstream components sometimes import a sibling component by its
+      // upstream path. Entries are stored one directory per Entry, not in
+      // upstream's tree, so each such import gets an explicit line here —
+      // listed before "@" because the first matching prefix wins. One line
+      // per cross-component import is the price of vendoring verbatim.
+      "@/components/motion/action-swap": fileURLToPath(
+        new URL("../registry/theme-toggle/action-swap.tsx", import.meta.url),
+      ),
+
       // Vendored components import "@/lib/utils" and "@/lib/ease" (the shadcn
       // convention). Aliasing "@" at registry/ is what lets those files stay
       // byte-identical to upstream instead of having their imports rewritten.
