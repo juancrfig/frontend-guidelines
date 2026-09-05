@@ -24,6 +24,8 @@ Planning effort. Producing actual project code is handoff, not part of this map.
 - **Pareto, no overengineering.** Every mechanism must earn its place against a real,
   observed failure. Prefer the cheap version that works now.
 - **Rules are human-gated.** Agents propose into `rules/proposed/`; only Juanes promotes.
+  Adding a new `scope` value is gated the same way — an ungated vocabulary fragments.
+- **Enforcement tier is derived, never declared.** A Filter declares which Rules it covers.
 - **Rules are framework-agnostic.** Only the Registry may name a framework.
 - **Filters are described here, implemented per-harness.** Specify what is checked,
   what input it needs, and what a violation looks like. No implementations in this repo.
@@ -48,6 +50,7 @@ Planning effort. Producing actual project code is handoff, not part of this map.
 - [Does shadcn's registry format fit our Registry?](tickets/016-registry-entry-format.md): Base UI is officially supported and private multi-source registries work; the schema has no room for rationale, which is the part that matters to us.
 - [Package manager and toolchain default](tickets/018-package-manager.md): pnpm, because its strict `node_modules` is a free deterministic filter at install time.
 - [Latest-stable version policy](tickets/019-version-policy.md): pinned set in the Blueprint applied at project creation, plus vendored version-specific docs, because the real enemy is stale training data rather than drift.
+- [Rule file format spec and template](tickets/009-rule-file-format.md): `rules/README.md`; filename is the identity, frontmatter is `statement` + `scope`, `## Why` is mandatory, and `scope` names the situation the agent is in rather than the rule's topic.
 
 ## Not yet specified
 

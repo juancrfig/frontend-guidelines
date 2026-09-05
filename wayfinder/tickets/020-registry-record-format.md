@@ -13,7 +13,9 @@ Keep the copy-in model. Beyond that, deliberately smaller than the shadcn-shaped
 in ticket 016:
 
 - **Registry Entries are markdown with frontmatter**, the same shape as Rule files, so the
-  whole Blueprint reads one way. JSON exists in shadcn's format because a CLI parses it; we
+  whole Blueprint reads one way. The Rule format is now settled (`rules/README.md`), so its
+  conventions are inherited rather than re-decided: slug filename as identity, no `id` field,
+  no declared enforcement tier, prose sections under machine fields. JSON exists in shadcn's format because a CLI parses it; we
   are not building that CLI, and the highest-value field — rationale — is prose, which JSON
   holds badly.
 - **Borrow shadcn field names where they fit** (`files`, `dependencies`), for one reason only:
